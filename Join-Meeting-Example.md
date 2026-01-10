@@ -50,3 +50,7 @@ https://meet.google.com/efj-wphx-ujm
 - host admits maria
 
 <img width="1087" height="860" alt="Image" src="https://github.com/user-attachments/assets/fb77aa2d-9148-47e9-8710-b0238d17fbf1" />
+
+- host leaves the meeting.  the meeting continues for other attendees.  (will add options for workflow later.  for now, simplest case)
+
+<img width="2796" height="1283" alt="image" src="https://github.com/user-attachments/assets/3927d25e-cd19-400f-8ca2-4873e26cde35" />
