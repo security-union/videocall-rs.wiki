@@ -26,6 +26,12 @@ B)  Now the issue was with Chrome.   With WSL2, I have issues sharing my windows
 
 the last one just uses a new profile directory to ensure previously cached data isn't used.  
 
-Without all 3 I'd see this error in my web console:   Failed to establish a connection to https://127.0.0.1:4433/lobby/localhost/1: net::ERR_QUIC_PROTOCOL_ERROR.QUIC_TLS_CERTIFICATE_UNKNOWN (TLS handshake failure (ENCRYPTION_HANDSHAKE) 46: certificate unknown. SSLErrorStack:[....\third_party\boringssl\src\ssl\handshake.cc:298] error:1000007d:SSL routines:OPENSSL_internal:CERTIFICATE_VERIFY_FAILED).
+Without all 3 I'd see this error in my web console:   
+```
+Failed to establish a connection to https://127.0.0.1:4433/lobby/localhost/1: net::ERR_QUIC_PROTOCOL_ERROR.QUIC_TLS_CERTIFICATE_UNKNOWN
+(TLS handshake failure (ENCRYPTION_HANDSHAKE) 
+46: certificate unknown. 
+SSLErrorStack:[....\third_party\boringssl\src\ssl\handshake.cc:298] error:1000007d:SSL routines:OPENSSL_internal:CERTIFICATE_VERIFY_FAILED).
+```
 
 This work (new cert in actix-api/certs/ and updated launch chrome script) can be found in github01/feature/webtransport-tls-support branch.   I think we'd want to validate this on mac and windows before we push it anywhere.
