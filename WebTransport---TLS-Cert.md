@@ -20,9 +20,11 @@ so it needs to be recreated.   I've done so and checked it into my branch.  Alte
 
 B)  Now the issue was with Chrome.   With WSL2, I have issues sharing my windows webcam with linux based chrome.  So I use the windows chrome instead.  I had the hardest time getting chrome to TRUST the SSL cert used with the webtransport TLS cert.  The magic is these 3 settings (I found all 3 were necessary):
 
+```
 --origin-to-force-quic-on=[127.0.0.1:4433](http://127.0.0.1:4433/)
 --ignore-certificate-errors
 --user-data-dir="C:\Temp\chrome-wt"
+```
 
 the last one just uses a new profile directory to ensure previously cached data isn't used.  
 
