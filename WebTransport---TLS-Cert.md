@@ -36,3 +36,5 @@ SSLErrorStack:[....\third_party\boringssl\src\ssl\handshake.cc:298] error:100000
 ```
 
 This work (new cert in actix-api/certs/ and updated launch chrome script) can be found in github01/feature/webtransport-tls-support branch.   I think we'd want to validate this on mac and windows before we push it anywhere.
+
+credit: @jboyd01
