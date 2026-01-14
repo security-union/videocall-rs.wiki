@@ -1,7 +1,6 @@
-# webtransport 
+# local development and deployments
 
-## dev mode defaults (see config file yew-ui/scripts/config.js)
-
+## WebTransport / dev mode defaults (see config file yew-ui/scripts/config.js)
 
 Was having the issue that webtransport protocol wasn't being used with the dev mode of running videocall (via make up).   I took a look and it took me a long time to make it work as well.  Finally got it working!  I think we probably need to update some documentation and files.
 
