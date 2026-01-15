@@ -6,6 +6,7 @@ Set these environment variables (in docker/.env or your deployment config):
 ```
 ENABLE_OAUTH=true
 DATABASE_ENABLED=true
+
 OAUTH_CLIENT_ID=<your-google-client-id>
 OAUTH_CLIENT_SECRET=<your-google-client-secret>
 OAUTH_REDIRECT_URL=http://localhost:8080/login/callback  # adjust for your domain
