@@ -25,6 +25,10 @@
     - meeting id, if successful
     - error, if unsuccesful
 
+note: once a meeting is created, and assigned an id, it remains in the system db table.  will design the purge process after this is implemented
+
+
+
 ```mermaid
 flowchart TD
     A[Host calls Create Meeting API] --> B{Is host authenticated?}
