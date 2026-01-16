@@ -4,5 +4,5 @@
   * [[Join-Meeting]]
     * [[Join-Meeting-Example]]
 * **Investigations**
-  * [[Investigation:-WebTransport-Safari]]
+  * [[WebTransport-Safari]]
   * [[WebTransport---TLS-Cert]]
