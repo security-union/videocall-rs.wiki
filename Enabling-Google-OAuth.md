@@ -23,14 +23,19 @@ OAUTH_TOKEN_URL=https://oauth2.googleapis.com/token
 5. Select Web application
 6. Add your redirect URI under Authorized redirect URIs:
   - Local dev: http://localhost:8080/login/callback
-  - Production: https://your-domain.com/login/callback
+  - Production: https://api.your-domain.com/login/callback
 7. Copy the Client ID and Client Secret
 
 ## Configuration Files
 
 - Docker Compose: docker/docker-compose.yaml (lines 80-84) - environment variables are already wired
 - Sample env file: docker/.env-sample - copy to .env and fill in values
-- Kubernetes/Helm: helm/global/us-east/websocket/values.yaml - uses a secret named google-oauth-credentials
+- Kubernetes/Helm: helm/global/us-east/websocket/values.yaml - uses a secret named google-oauth-credentials.  You could create the secret prior to deployment with a command like this:
+```
+kubectl create secret generic google-oauth-credentials \
+  --from-literal=client-id='your-client-id-value' \
+  --from-literal=client-secret='your-client-secret-value'
+```
 
 ## How the Flow Works
 
