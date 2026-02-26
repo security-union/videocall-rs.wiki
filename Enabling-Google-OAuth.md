@@ -14,6 +14,20 @@ OAUTH_AUTH_URL=https://accounts.google.com/o/oauth2/v2/auth
 OAUTH_TOKEN_URL=https://oauth2.googleapis.com/token
 ```
 
+
+Example (with values masked.....):
+```
+ENABLE_OAUTH=true
+DATABASE_ENABLED=true
+
+OAUTH_CLIENT_ID=13477.....dv59i3110b.apps.googleusercontent.com
+OAUTH_CLIENT_SECRET=GOCSP.......2gnh_ze
+OAUTH_REDIRECT_URL=http://localhost:8081/login/callback  # adjust for your domain
+OAUTH_AUTH_URL=https://accounts.google.com/o/oauth2/v2/auth
+OAUTH_TOKEN_URL=https://oauth2.googleapis.com/token
+```
+
+
 ## Google Cloud Setup
 
 1. Go to https://console.cloud.google.com/
