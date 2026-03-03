@@ -1,57 +1,82 @@
 # Enabling Google OAuth
 
+> **TL;DR** — Create a Google OAuth app, set `OAUTH_CLIENT_ID`, `OAUTH_CLIENT_SECRET`,
+> and `OAUTH_ISSUER=https://accounts.google.com` in your `.env`, then `make up`.
+
 ## Required Environment Variables
 
-Set these environment variables (in docker/.env or your deployment config):
-```
+```env
 ENABLE_OAUTH=true
-DATABASE_ENABLED=true
-
 OAUTH_CLIENT_ID=<your-google-client-id>
 OAUTH_CLIENT_SECRET=<your-google-client-secret>
-OAUTH_REDIRECT_URL=http://localhost:8081/login/callback  # adjust for your domain meeting–api listening port
-OAUTH_AUTH_URL=https://accounts.google.com/o/oauth2/v2/auth
-OAUTH_TOKEN_URL=https://oauth2.googleapis.com/token
+OAUTH_ISSUER=https://accounts.google.com        # enables OIDC auto-discovery
+OAUTH_REDIRECT_URL=http://localhost:8081/login/callback
+AFTER_LOGIN_URL=http://localhost
+ALLOWED_REDIRECT_URLS=http://localhost,http://localhost:3001
+JWT_SECRET=<random-secret>
 ```
 
+> `OAUTH_ISSUER` triggers automatic discovery of the authorization, token, JWKS,
+> and UserInfo endpoints. You do **not** need to set `OAUTH_AUTH_URL` or `OAUTH_TOKEN_URL`.
 
 ## Google Cloud Setup
 
 1. Go to https://console.cloud.google.com/
-2. Create a project (or use an existing one)
-3. Navigate to APIs & Services → Credentials
-4. Click Create Credentials → OAuth client ID
-5. Select Web application
-6. Add your redirect URI under Authorized redirect URIs:
-  - Local dev: http://localhost:8080/login/callback
-  - Production: https://api.your-domain.com/login/callback
-7. Copy the Client ID and Client Secret
+2. Create a project (or select an existing one)
+3. Navigate to **APIs & Services → Credentials**
+4. Click **Create Credentials → OAuth client ID → Web application**
+5. Under **Authorized redirect URIs**, add:
+   - Local dev: `http://localhost:8081/login/callback`
+   - Production: `https://api.your-domain.com/login/callback`
+6. Copy the **Client ID** and **Client Secret**
 
-## Configuration Files
+## Configuration
 
-- Docker Compose: docker/docker-compose.yaml (lines 80-84) - environment variables are already wired
-- Sample env file: docker/.env-sample - copy to .env and fill in values
-- Kubernetes/Helm: helm/global/us-east/websocket/values.yaml - uses a secret named google-oauth-credentials.  You could create the secret prior to deployment with a command like this:
+**Docker Compose (local dev)**
+
+Copy `docker/.env-sample` to `.env` in the repo root and fill in the values above, then:
+
+```bash
+make up
 ```
+
+Open `http://localhost` — you will see a **Sign in with Google** button.
+
+**Kubernetes / Helm**
+
+```bash
 kubectl create secret generic google-oauth-credentials \
-  --from-literal=client-id='your-client-id-value' \
-  --from-literal=client-secret='your-client-secret-value'
+  --from-literal=client-id='your-client-id' \
+  --from-literal=client-secret='your-client-secret'
+```
+
+In your Helm `values.yaml`:
+
+```yaml
+meetingApi:
+  oauth:
+    enabled: true
+    issuer: "https://accounts.google.com"
+    redirectUrl: "https://api.your-domain.com/login/callback"
+    afterLoginUrl: "https://app.your-domain.com"
+    allowedRedirectUrls: "https://app.your-domain.com"
 ```
 
 ## How the Flow Works
 
-1. User clicks "Sign in with Google" button
-2. Backend generates PKCE challenge and redirects to Google
+1. User clicks **Sign in with Google**
+2. Backend generates PKCE challenge and a nonce, redirects to Google
 3. User authenticates with Google
-4. Google redirects back to /login/callback with auth code
-5. Backend exchanges code for tokens and extracts user info from JWT
-6. Session cookies are set and user is redirected to the app
+4. Google redirects back to `/login/callback` with an authorization code
+5. Backend exchanges the code for tokens (PKCE verifier + client secret)
+6. ID token signature is verified against Google's JWKS; `exp`, `aud`, `iss`, and `nonce` are validated
+7. Session cookie is set and user is redirected to the app
 
 ## Key Files
 
 | Component | File |
-|-----------|------|
-| OAuth endpoints | actix-api/src/bin/websocket_server.rs:70-242 |
-| Token exchange | actix-api/src/auth/mod.rs |
-| Frontend login | yew-ui/src/components/login.rs |
-| Frontend config | yew-ui/scripts/config.js |
+|---|---|
+| OAuth config loading | `meeting-api/src/config.rs` |
+| OIDC discovery, JWKS, JWT verification | `meeting-api/src/oauth.rs` |
+| Frontend login component | `yew-ui/src/components/login.rs` |
+| Frontend runtime config | `yew-ui/scripts/config.js` |
